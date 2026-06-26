@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Arbbvalux - Simulação de Crédito Online Rápida e Segura</title>
+    <meta
+      name="description"
+      content="Simule seu crédito online com rapidez, segurança e taxas competitivas. Plataforma digital de intermediação de crédito para pessoas e empresas."
+    />
+    <meta
+      name="keywords"
+      content="crédito online, simulação de crédito, empréstimo online, financiamento, crédito pessoal, crédito empresarial"
+    />
+    <meta name="author" content="Arbbvalux" />
+    <meta name="robots" content="index, follow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://arbbvalux.com/" />
+
+    <!-- Idiomas -->
+    <link rel="alternate" hreflang="pt" href="https://arbbvalux.com/" />
+    <link rel="alternate" hreflang="en" href="https://arbbvalux.com/en/" />
+    <link rel="alternate" hreflang="es" href="https://arbbvalux.com/es/" />
+    <link rel="alternate" hreflang="fr" href="https://arbbvalux.com/fr/" />
+
+    <!-- Open Graph -->
+    <meta
+      property="og:title"
+      content="Arbbvalux - Simulação de Crédito Online"
+    />
+    <meta
+      property="og:description"
+      content="Simule seu crédito online com rapidez e segurança."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://arbbvalux.com/" />
+    <meta
+      property="og:image"
+      content="https://arbbvalux.com/assets/banner.png"
+    />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Arbbvalux - Simulação de Crédito Online"
+    />
+    <meta
+      name="twitter:description"
+      content="Simule seu crédito online com rapidez e segurança."
+    />
+    <meta
+      name="twitter:image"
+      content="https://arbbvalux.com/assets/banner.png"
+    />
+
+    <link rel="icon" href="/assets/logo.png" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="top-bar">
+          <div class="container">
+            <span class="logo"><img src="/assets/logo.png" alt="" /></span>
+            <nav class="nav-links">
+              <a href="#inicio">Início</a>
+              <a href="#simulacao">Simulação</a>
+              <a href="#beneficios">Benefícios</a>
+              <a href="#faq">FAQ</a>
+            </nav>
+            <div class="top-actions">
+              <select id="lang-top">
+                <option value="pt" selected>PT</option>
+                <option value="en">EN</option>
+                <option value="es">ES</option>
+                <option value="fr">FR</option>
+              </select>
+            </div>
+            <button class="menu-btn" id="menu-btn">☰</button>
+          </div>
+        </div>
+
+        <!-- Menu lateral mobile -->
+        <div class="side-menu" id="side-menu">
+          <button class="close-btn" id="close-btn">×</button>
+          <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#simulacao">Simulação</a></li>
+            <li><a href="#beneficios">Benefícios</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+          <div class="side-language">
+            <label for="lang-side">Idioma:</label>
+            <select id="lang-side">
+              <option value="pt">PT</option>
+              <option value="en">EN</option>
+              <option value="es">ES</option>
+              <option value="fr">FR</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Overlay -->
+        <div class="overlay" id="overlay"></div>
+      </header>
+
+      <section class="hero" id="inicio">
+        <div class="hero-overlay"></div>
+        <img src="/assets/banner.png" class="hero-bg" />
+
+        <div class="hero-content">
+          <div class="hero-text">
+            <h1>Criando oportunidades financeiras para você</h1>
+            <p>
+              Encontre as melhores opções de crédito com análise personalizada e
+              atendimento especializado.
+            </p>
+
+            <ul class="hero-benefits">
+              <li>✓ Prazos flexíveis de até 30 anos</li>
+              <li>✓ Parcelmantos em até 360 meses</li>
+              <li>✓ Taxas a partir de 1.3% ao ano</li>
+            </ul>
+          </div>
+
+          <div class="form-box">
+            <h2>Faça sua simulação</h2>
+
+            <form id="simulacaoForm" method="POST" action="/enviar.php">
+              <select name="tipo_credito">
+                <option value="Pessoal">Crédito pessoal</option>
+                <option value="Empresarial">Crédito empresarial</option>
+              </select>
+
+              <label
+                >Valor desejado: <span id="valorLabel">€ 30.000</span></label
+              >
+              <input
+                type="range"
+                id="valor"
+                name="valor"
+                min="30000"
+                max="20000000"
+                step="1000"
+                value="0"
+              />
+
+              <label>Prazo: <span id="prazoLabel">12 meses</span></label>
+              <input
+                type="range"
+                id="prazo"
+                name="prazo"
+                min="12"
+                max="360"
+                step="12"
+                value="12"
+              />
+
+              <input
+                type="text"
+                name="nome"
+                placeholder="Nome completo"
+                required
+              />
+              <input
+                type="text"
+                name="telefone"
+                placeholder="Telefone"
+                required
+              />
+              <input type="email" name="email" placeholder="Email" />
+              <input type="text" name="cidade" placeholder="Cidade" />
+
+              <button type="submit">Solicitar simulação</button>
+            </form>
+          </div>
+        </div>
+      </section>
+      <section class="sobre" id="sobre">
+        <div class="container">
+          <div class="topo">
+            <h2>Criando Oportunidades</h2>
+            <p>
+              Oferecemos soluções modernas e seguras para facilitar o acesso a
+              crédito e serviços financeiros confiáveis.
+            </p>
+          </div>
+
+          <div class="quem-somos">
+            <div class="texto">
+              <h3>Quem Somos</h3>
+              <p>
+                Com anos de experiência no mercado, atuamos como correspondente
+                e intermediador de crédito, conectando pessoas e empresas a
+                soluções financeiras seguras e digitais. Nosso objetivo é
+                oferecer acesso rápido, transparente e confiável, ajudando você
+                a realizar seus projetos pessoais e profissionais.
+              </p>
+            </div>
+
+            <div class="frase">
+              <p>
+                "Colocar ao alcance de todos as oportunidades desta nova era."
+              </p>
+            </div>
+          </div>
+
+          <div class="pilares">
+            <h3>Nossos Pilares</h3>
+
+            <div class="cards">
+              <div class="card">
+                <h4>Liderança Digital</h4>
+                <p>
+                  Experiência simples, segura e intuitiva através de tecnologia
+                  de ponta.
+                </p>
+              </div>
+
+              <div class="card">
+                <h4>Sustentabilidade</h4>
+                <p>
+                  Compromisso com o futuro, apoiando uma economia sustentável e
+                  inclusiva.
+                </p>
+              </div>
+
+              <div class="card">
+                <h4>Cliente em Primeiro Lugar</h4>
+                <p>
+                  Transparência e inovação para facilitar o dia a dia das
+                  pessoas.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="numeros">
+            <div>
+              <h4>+160</h4>
+              <p>Anos de história</p>
+            </div>
+            <div>
+              <h4>+25</h4>
+              <p>Países</p>
+            </div>
+            <div>
+              <h4>80M+</h4>
+              <p>Clientes</p>
+            </div>
+            <div>
+              <h4>120K+</h4>
+              <p>Colaboradores</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="simulador" id="simulacao">
+        <div class="simulador-box">
+          <h2>Simule seu crédito de €30.000 a €2.000.000</h2>
+
+          <form action="simulador.php" method="POST">
+            <div class="simulador-grid">
+              <!-- Etapa 1 -->
+              <div class="card">
+                <p class="card-titulo">1. Escolha seu crédito</p>
+
+                <button
+                  type="button"
+                  class="btn-tipo ativo"
+                  onclick="selecionarTipo(this, 'Pessoal')"
+                >
+                  Crédito pessoal
+                </button>
+
+                <button
+                  type="button"
+                  class="btn-tipo"
+                  onclick="selecionarTipo(this, 'Empresarial')"
+                >
+                  Crédito empresas
+                </button>
+
+                <input
+                  type="hidden"
+                  name="tipo_credito"
+                  id="tipo_credito"
+                  value="Pessoal"
+                />
+              </div>
+
+              <!-- Etapa 2 -->
+              <div class="card">
+                <p class="card-titulo">2. Personalize seu crédito</p>
+
+                <label>Valor desejado</label>
+                <input
+                  type="range"
+                  min="30000"
+                  max="20000000"
+                  step="10000"
+                  value="30000"
+                  id="valorRange"
+                />
+                <p class="valor">€ <span id="valorTexto">30.000</span></p>
+
+                <label>Prazo do financiamento</label>
+                <div class="prazos">
+                  <button type="button" onclick="selecionarPrazo(this, 60)">
+                    60 meses
+                  </button>
+                  <button
+                    type="button"
+                    class="ativo"
+                    onclick="selecionarPrazo(this, 120)"
+                  >
+                    120 meses
+                  </button>
+                  <button type="button" onclick="selecionarPrazo(this, 180)">
+                    180 meses
+                  </button>
+                  <button type="button" onclick="selecionarPrazo(this, 240)">
+                    240 meses
+                  </button>
+                  <button type="button" onclick="selecionarPrazo(this, 300)">
+                    300 meses
+                  </button>
+                  <button type="button" onclick="selecionarPrazo(this, 360)">
+                    360 meses
+                  </button>
+                </div>
+
+                <input type="hidden" name="valor" id="valorInput" />
+                <input type="hidden" name="prazo" id="prazoInput" value="120" />
+              </div>
+
+              <!-- Etapa 3 -->
+              <div class="card resultado">
+                <p class="card-titulo">3. Resultado da simulação</p>
+
+                <div class="resumo">
+                  <p>Valor solicitado: € <span id="resValor">30.000</span></p>
+                  <p>Prazo: <span id="resPrazo">120</span> meses</p>
+                  <p>Taxa: 1,30% ao ano</p>
+                  <p>Total a pagar: € <span id="totalPagar">0</span></p>
+                </div>
+
+                <div class="parcela-box">
+                  <p>Parcela mensal</p>
+                  <h3>€ <span id="parcela">0</span></h3>
+                </div>
+
+                <input
+                  type="text"
+                  name="nome"
+                  placeholder="Nome completo"
+                  required
+                />
+                <input
+                  type="text"
+                  name="telefone"
+                  placeholder="Telefone"
+                  required
+                />
+                <input type="email" name="email" placeholder="Email" />
+
+                <button type="submit" class="btn-enviar">
+                  Solicitar crédito
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+      <section class="sobre-nos" id="about">
+        <div class="container">
+          <!-- Cabeçalho -->
+          <div class="header text-center">
+            <h2>Criando Oportunidades</h2>
+            <p>
+              Somos uma instituição financeira global focada em inovação,
+              tecnologia e sustentabilidade.
+            </p>
+          </div>
+
+          <!-- Quem Somos -->
+          <div class="quem-somos">
+            <div class="texto">
+              <h3>Quem Somos</h3>
+              <p>
+                Com anos de experiência no mercado, atuamos como correspondente
+                e intermediador de crédito, conectando pessoas e empresas a
+                soluções financeiras seguras e digitais. Nosso objetivo é
+                oferecer acesso rápido, transparente e confiável, ajudando você
+                a realizar seus projetos pessoais e profissionais.
+              </p>
+            </div>
+            <div class="citação">
+              <p>
+                "Colocar ao alcance de todos as oportunidades desta nova era."
+              </p>
+            </div>
+          </div>
+
+          <!-- Nossos Pilares -->
+          <div class="pilares">
+            <h3>Nossos Pilares</h3>
+            <div class="pilares-grid">
+              <div class="pilar">
+                <h4>Liderança Digital</h4>
+                <p>
+                  Experiência simples, segura e intuitiva através de tecnologia
+                  de ponta.
+                </p>
+              </div>
+              <div class="pilar">
+                <h4>Sustentabilidade</h4>
+                <p>
+                  Compromisso com o futuro, apoiando uma economia sustentável e
+                  inclusiva.
+                </p>
+              </div>
+              <div class="pilar">
+                <h4>Cliente em Primeiro Lugar</h4>
+                <p>
+                  Transparência e inovação para facilitar o dia a dia das
+                  pessoas.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Números -->
+          <div class="numeros">
+            <div class="numero">
+              <h4>+160</h4>
+              <p>Anos de história</p>
+            </div>
+            <div class="numero">
+              <h4>+25</h4>
+              <p>Países</p>
+            </div>
+            <div class="numero">
+              <h4>80M+</h4>
+              <p>Clientes</p>
+            </div>
+            <div class="numero">
+              <h4>120K+</h4>
+              <p>Colaboradores</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="credito-flexivel" id="beneficios">
+        <div class="container">
+          <!-- Título principal -->
+          <div class="text-center">
+            <h1>Crédito Flexível – O Impulso que Você Precisa</h1>
+            <p>
+              De projetos pessoais à expansão do seu negócio. Crédito rápido,
+              digital e com taxas competitivas.
+            </p>
+          </div>
+
+          <!-- Condições Exclusivas -->
+          <div class="condicoes">
+            <h2>Condições Exclusivas</h2>
+            <div class="grid-condicoes">
+              <div class="card-condicao">
+                <h3>Montantes</h3>
+                <p>€30.000 a €2.000.000</p>
+              </div>
+              <div class="card-condicao">
+                <h3>Taxa</h3>
+                <p>A partir de 1,30% ao ano</p>
+              </div>
+              <div class="card-condicao">
+                <h3>Prazo</h3>
+                <p>Até 360 meses</p>
+              </div>
+              <div class="card-condicao">
+                <h3>Rapidez</h3>
+                <p>Liberação em até 3 dias</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Para Você e Para Sua Empresa -->
+          <div class="grid-beneficios">
+            <div class="card-beneficio">
+              <h3>Para Você</h3>
+              <p>
+                Realize o sonho da casa própria ou invista nos seus projetos com
+                segurança.
+              </p>
+              <ul>
+                <li>✓ Uso livre do crédito</li>
+                <li>✓ Carência de até 12 meses</li>
+                <li>✓ Seguro de proteção incluso</li>
+              </ul>
+            </div>
+            <div class="card-beneficio">
+              <h3>Para Sua Empresa</h3>
+              <p>Expanda seu negócio com capital inteligente e sustentável.</p>
+              <ul>
+                <li>✓ Financiamento de equipamentos e frotas</li>
+                <li>✓ Contratação 100% digital</li>
+                <li>✓ Bônus para projetos sustentáveis</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Garantia de segurança -->
+          <div class="seguranca">
+            <h2>Seus dados estão seguros</h2>
+            <p>Trabalhamos com tecnologia de segurança e proteção de dados</p>
+            <div class="grid-seguranca">
+              <div class="card-seguranca">
+                <div class="icon">🔒</div>
+                <h3>Conexão Segura</h3>
+                <p>Site protegido com criptografia SSL.</p>
+              </div>
+              <div class="card-seguranca">
+                <div class="icon">🛡️</div>
+                <h3>Dados Protegidos</h3>
+                <p>Suas informações são sigilosas e protegidas.</p>
+              </div>
+              <div class="card-seguranca">
+                <div class="icon">📄</div>
+                <h3>Proteção de Dados</h3>
+                <p>Seguimos as leis de proteção de dados.</p>
+              </div>
+              <div class="card-seguranca">
+                <div class="icon">🏦</div>
+                <h3>Ambiente Oficial</h3>
+                <p>Redirecionamento para o site oficial após a simulação.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="faq" id="faq">
+        <div class="container">
+          <!-- Título -->
+          <div class="faq-header">
+            <h2>Perguntas Frequentes</h2>
+            <p>Tire suas dúvidas sobre a simulação de crédito</p>
+          </div>
+
+          <!-- Lista de perguntas -->
+          <div class="faq-list">
+            <div class="faq-item">
+              <button class="faq-question">
+                <span>A simulação tem algum custo?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                <p>Não. A simulação é totalmente gratuita e sem compromisso.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question">
+                <span>Quanto tempo demora a análise?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                <p>
+                  Após o envio dos dados, a análise pode levar poucos minutos e
+                  você já recebe as opções disponíveis.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question">
+                <span>Meus dados estão seguros?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                <p>
+                  Sim. Trabalhamos com criptografia e proteção de dados seguindo
+                  a lei de proteção de dados.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question">
+                <span>Preciso ter nome limpo?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                <p>
+                  Depende da análise de crédito. Existem opções para diferentes
+                  perfis.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question">
+                <span>Como recebo a proposta?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                <p>
+                  Após a simulação, você será redirecionado para continuar o
+                  processo no site oficial.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Aviso de plataforma -->
+      <div class="footer-warning">
+        Intermediador de simulação de crédito. Não somos uma instituição
+        financeira.
+      </div>
+
+      <footer class="footer">
+        <div class="footer-main">
+          <div class="footer-section">
+            <h3>© 2026 Arbbvalux</h3>
+            <p class="text-small">
+              Intermediador de crédito online para simulação de empréstimos.
+            </p>
+          </div>
+
+          <div class="footer-section">
+            <h4>Links</h4>
+            <ul>
+              <li><a href="#inicio">Início</a></li>
+              <li><a href="#simulacao">Simulação</a></li>
+              <li><a href="#beneficios">Benefícios</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h4>Informações Legais</h4>
+            <ul>
+              <li><a href="/privacidade.html">Política de Privacidade</a></li>
+              <li><a href="/termosdeuso.html">Termos de Uso</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h4>Atendimento</h4>
+            <ul>
+              <li>Atendimento online</li>
+              <li>Segunda a Sexta</li>
+              <li>09:00 às 18:00</li>
+              <li>+55 31 3582-8296</li>
+              <li>info@arbbvalux.com</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            Esta plataforma atua apenas como correspondente e intermediadora de
+            crédito.
+          </p>
+          <p>Não somos uma instituição financeira.</p>
+          <p>Ao utilizar este site, você concorda com nossos termos.</p>
+        </div>
+      </footer>
+      <script>
+        document
+          .getElementById("lang-top")
+          .addEventListener("change", function () {
+            changeLanguage(this.value);
+          });
+
+        document
+          .getElementById("lang-side")
+          .addEventListener("change", function () {
+            changeLanguage(this.value);
+          });
+
+        function changeLanguage(lang) {
+          if (lang === "pt") window.location.href = "/";
+          if (lang === "en") window.location.href = "/en/";
+          if (lang === "es") window.location.href = "/es/";
+          if (lang === "fr") window.location.href = "/fr/";
+        }
+      </script>
+      <script src="script.js"></script>
+      <script src="simulador.js"></script>
+    </main>
+  </body>
+</html>
